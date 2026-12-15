@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "ぼくのしんかんせんワールド",
+  "short_name": "しんかんせん",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#62c6fa",
+  "background_color": "#62c6fa",
+  "icons": [
+    {"src": "./icon-192.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "./icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any"},
+    {"src": "./icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable"}
+  ]
+}
