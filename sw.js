@@ -1,5 +1,5 @@
 // This file runs as a standalone worker, even when the app lives in a subfolder.
-const version='3a872d08bdb9855db48a'
+const version='07dc0b5f20d813228c38'
 const scope=self.registration.scope
 const prefix='shinkansen-world:'+scope+'#'
 const nameForBuild=prefix+version
