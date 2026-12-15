@@ -9,8 +9,8 @@
   "theme_color": "#62c6fa",
   "background_color": "#62c6fa",
   "icons": [
-    {"src": "./icon-192.png?hoshi14", "type": "image/png", "sizes": "192x192"},
-    {"src": "./icon-512.png?hoshi14", "type": "image/png", "sizes": "512x512", "purpose": "any"},
-    {"src": "./icon-512.png?hoshi14", "type": "image/png", "sizes": "512x512", "purpose": "maskable"}
+    {"src": "./icon-192.png?smile15", "type": "image/png", "sizes": "192x192"},
+    {"src": "./icon-512.png?smile15", "type": "image/png", "sizes": "512x512", "purpose": "any"},
+    {"src": "./icon-512.png?smile15", "type": "image/png", "sizes": "512x512", "purpose": "maskable"}
   ]
 }
