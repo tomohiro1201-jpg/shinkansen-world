@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="application-name" content="ぼくのしんかんせんワールド">
-<meta name="train-build" content="5f80f3a3bff1fdb00ba4">
+<meta name="train-build" content="2f9ed14705a42834628b">
 <meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <script>
@@ -4922,10 +4922,11 @@ void main() {
 #stamp-dialog .st-face[aria-pressed=true]:after{content:'';position:absolute;right:-.1em;bottom:-.06em;width:1.48em;height:1.48em;background:#00b580;border:.11em solid #fff;border-radius:50%;box-shadow:0 .09em 0 #008369}
 #stamp-dialog .st-face[aria-pressed=true]:before{content:'';position:absolute;z-index:1;right:.35em;bottom:.6em;width:.63em;height:.3em;border:solid #fff;border-width:0 0 .16em .16em;transform:rotate(-45deg)}
 @media (prefers-reduced-motion:no-preference){
-  #stamp-dialog[open] .st-cover{animation:st-unfold .31s ease-out both}
+  /* Keep live tab hitboxes fixed, even for taps in the first frame. */
+  #stamp-dialog[open] .st-cover{animation:st-reveal .17s ease-out both}
   #stamp-dialog .st-face[aria-pressed=true] canvas{animation:st-cheer .29s ease-out}
 }
-@keyframes st-unfold{from{transform:perspective(32em) rotateX(25deg) scale(.68);opacity:.4}78%{transform:perspective(32em) rotateX(-3deg) scale(1.025)}to{transform:perspective(32em) rotateX(0) scale(1)}}
+@keyframes st-reveal{from{opacity:.66}to{opacity:1}}
 @keyframes st-cheer{45%{transform:scale(1.12) rotate(-7deg)}}
 `;document.head.append(p0);var Py='<path d="M20 2 25 13 37 15 28 24 30 36 20 30 10 36 12 24 3 15 15 13Z" stroke-linejoin="round" stroke-width="3"/>',Hn=document.createElement("button");Hn.className="circle";Hn.id="stamp-book";Hn.setAttribute("aria-haspopup","dialog");Hn.innerHTML=`<svg viewBox="0 0 72 72" aria-hidden="true">
   <g transform="rotate(-10 36 36)" stroke="#95490d" stroke-linejoin="round" stroke-width="4">
