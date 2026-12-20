@@ -1,5 +1,5 @@
 // This file runs as a standalone worker, even when the app lives in a subfolder.
-const version='9025683caac133e81472'
+const version='afadf130eda03ce71440'
 const scope=self.registration.scope
 const prefix='shinkansen-world:'+scope+'#'
 const nameForBuild=prefix+version
@@ -8,18 +8,20 @@ const assets=['index.html','manifest.webmanifest','icon-180.png','icon-192.png',
 const [index]=assets
 const matchOptions={ignoreVary:true}
 
-const marker='<meta name="train-build" content="'+version+'">'
+const hashes=["7c0d11a6a6945fe9d0adccaa8d619778e263472b2f6ff16c7655a22a1bf5826b","5cd256a11968b6d07a1a9b573f9d6cb1904782caaffcf3d2fb916fef3ca8a320","0aa8f7004d97f3eecb89b65adf701804f756ac2840c731428b0149096c517b61","2664b2b67d5dda1faf0ac3de96cfa6039a301811c2a4dbc39670e4c0ee93d042","59511d184940795434e4a8520fbc1a8ba8312b87468737b04b179c30e6d5dfb4"]
 const types=[/^text\/html/i,/^application\/(?:manifest\+)?json/i,/^image\/png/i]
 async function missingFiles(cache){
-  // A CDN can temporarily send yesterday’s game or an HTML error page with
-  // status 200. Only accept the document that belongs to this exact worker.
-  const entries=await Promise.all(assets.map(url=>cache.match(url,matchOptions)))
-  const html=entries[0]
-  const verified=html?.ok&&(await html.text()).includes(marker)
-  return assets.filter((url,i)=>{
-    const r=entries[i]
-    return !r?.ok||(url===index&&!verified)||!types[Math.min(i,2)].test(r.headers.get('Content-Type')||'')
-  })
+  // HTTP 200 and even the current build tag can survive a truncated download.
+  // Only promote an update if every file is from the same complete package.
+  const valid=await Promise.all(assets.map(async(url,i)=>{
+    try{
+      const r=await cache.match(url,matchOptions)
+      if(!r?.ok||!types[Math.min(i,2)].test(r.headers.get('Content-Type')||''))return false
+      const digest=await crypto.subtle.digest('SHA-256',await r.arrayBuffer())
+      return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')===hashes[i]
+    }catch{return false}
+  }))
+  return assets.filter((url,i)=>!valid[i])
 }
 
 // A failed install cannot overwrite the active build. On later checks repair
