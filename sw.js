@@ -1,5 +1,5 @@
 // This file runs as a standalone worker, even when the app lives in a subfolder.
-const version='afadf130eda03ce71440'
+const version='fda909000117564f62d0'
 const scope=self.registration.scope
 const prefix='shinkansen-world:'+scope+'#'
 const nameForBuild=prefix+version
@@ -8,7 +8,7 @@ const assets=['index.html','manifest.webmanifest','icon-180.png','icon-192.png',
 const [index]=assets
 const matchOptions={ignoreVary:true}
 
-const hashes=["7c0d11a6a6945fe9d0adccaa8d619778e263472b2f6ff16c7655a22a1bf5826b","5cd256a11968b6d07a1a9b573f9d6cb1904782caaffcf3d2fb916fef3ca8a320","0aa8f7004d97f3eecb89b65adf701804f756ac2840c731428b0149096c517b61","2664b2b67d5dda1faf0ac3de96cfa6039a301811c2a4dbc39670e4c0ee93d042","59511d184940795434e4a8520fbc1a8ba8312b87468737b04b179c30e6d5dfb4"]
+const hashes=["6e0426993f77dc63ec5de2a2ffd1bbd7888308628b326070a57942012e12c565","5cd256a11968b6d07a1a9b573f9d6cb1904782caaffcf3d2fb916fef3ca8a320","0aa8f7004d97f3eecb89b65adf701804f756ac2840c731428b0149096c517b61","2664b2b67d5dda1faf0ac3de96cfa6039a301811c2a4dbc39670e4c0ee93d042","59511d184940795434e4a8520fbc1a8ba8312b87468737b04b179c30e6d5dfb4"]
 const types=[/^text\/html/i,/^application\/(?:manifest\+)?json/i,/^image\/png/i]
 async function missingFiles(cache){
   // HTTP 200 and even the current build tag can survive a truncated download.
